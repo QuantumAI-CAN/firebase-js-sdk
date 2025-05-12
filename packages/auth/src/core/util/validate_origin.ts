@@ -46,6 +46,16 @@ export async function _validateOrigin(auth: AuthInternal): Promise<void> {
   _fail(auth, AuthErrorCode.INVALID_ORIGIN);
 }
 
+/**
+ * Checks if the Firebase Regaional Auth has been initialized.
+ * 
+ * @param auth The {@link AuthImpl} object to check.
+ * @returns `true` if Regional Auth is initialized.
+ */
+export function _isFirebaseRegionalAuthInitialized(auth: AuthInternal): boolean {
+  return !!auth.tenantConfig;
+}
+
 function matchDomain(expected: string): boolean {
   const currentUrl = _getCurrentUrl();
   const { protocol, hostname } = new URL(currentUrl);

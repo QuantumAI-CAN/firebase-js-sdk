@@ -18,7 +18,7 @@
 import {
   FirebaseError,
   isCloudflareWorker,
-  isCloudWorkstation,
+  // isCloudWorkstation,
   querystring
 } from '@firebase/util';
 
@@ -182,9 +182,9 @@ export async function _performApiRequest<T, V>(
       fetchArgs.referrerPolicy = 'no-referrer';
     }
 
-    if (auth.emulatorConfig && isCloudWorkstation(auth.emulatorConfig.host)) {
-      fetchArgs.credentials = 'include';
-    }
+    // if (auth.emulatorConfig && isCloudWorkstation(auth.emulatorConfig.host)) {
+    //   fetchArgs.credentials = 'include';
+    // }
 
     return FetchProvider.fetch()(
       await _getFinalTarget(auth, auth.config.apiHost, path, query),

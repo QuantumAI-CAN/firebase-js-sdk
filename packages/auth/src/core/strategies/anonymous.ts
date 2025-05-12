@@ -22,7 +22,11 @@ import { UserCredentialImpl } from '../user/user_credential_impl';
 import { _castAuth } from '../auth/auth_impl';
 import { OperationType } from '../../model/enums';
 import { _isFirebaseServerApp } from '@firebase/app';
-import { _serverAppCurrentUserOperationNotSupportedError } from '../../core/util/assert';
+import {
+  _serverAppCurrentUserOperationNotSupportedError,
+  _operationNotSupportedForInitializedAuthInstance
+} from '../../core/util/assert';
+// import { _isFirebaseRegionalAuthInitialized } from '../../../internal';
 
 /**
  * Asynchronously signs in as an anonymous user.
@@ -44,6 +48,9 @@ export async function signInAnonymously(auth: Auth): Promise<UserCredential> {
       _serverAppCurrentUserOperationNotSupportedError(auth)
     );
   }
+  // if (_isFirebaseRegionalAuthInitialized(auth)) {
+  //   return Promise.reject(_operationNotSupportedForInitializedAuthInstance(auth));
+  // }
   const authInternal = _castAuth(auth);
   await authInternal._initializationPromise;
   if (authInternal.currentUser?.isAnonymous) {
